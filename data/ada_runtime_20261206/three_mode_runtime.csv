@@ -1,0 +1,7 @@
+# One ion, three modes, eta = 0.5, emission recoil on, Gamma t = 0 to 200, RTX 5000 Ada.
+# Solver time in hours per batch of 512 trajectories (IDs 0-511 and 512-1023), queue wait excluded.
+NG,hours_ids_0_511,hours_ids_512_1023,hours_total
+2,1.01,1.01,2.02
+4,1.70,1.72,3.42
+6,2.84,2.85,5.69
+8,4.20,4.29,8.50

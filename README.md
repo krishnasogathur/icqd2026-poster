@@ -19,7 +19,7 @@ Krishna Balaji Sogathur, Athreya Shankar. International Conference on Quantum Dy
 | One ion, one mode | `eq_case_1mode` | `render_equations_tex.py` | none |
 | One ion, one mode | `fig_onemode_matched` | `render_onemode_matched.py` | `ada_matched_20261205/one_curves.csv` |
 | One ion, one mode | `fig_singlemode_long` | `render_singlemode_long.py` | `dipole_nbar10/poster_singlemode/recoil_on_T200/comparison.csv` |
-| One ion, three modes | `fig_single_setup` | `render_single_ion_setup.py` | none (schematic) |
+| One ion, three modes | `fig_single_setup` (sketch and runtime versus N_G) | `render_single_ion_setup.py` | `ada_runtime_20261206/three_mode_runtime.csv` |
 | One ion, three modes | `fig_single_1d3d` | `render_single_ion.py` | `dipole_nbar10/ng6_ng8_analysis/poster_eta_scan.csv` |
 | One ion, three modes | `fig_single_3dconv` | `render_single_ion.py` | `dipole_nbar10/nokick_T200_more/matched_2048_NG8/curves.npz`, `dipole_nbar10/nokick_T200_more/third_moment/points.csv` |
 | Four ions | `eq_case_4ion` | `render_equations_tex.py` | none |
