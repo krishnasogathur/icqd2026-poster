@@ -69,7 +69,8 @@ render('eq_case_4ion', r'\fontsize{23}{31}\selectfont '
 
 # Figure captions, typeset like the equations (printed 22 pt, grey) so symbols match the figures.
 CAPS = {
-    'cap_1d3d': r'$\bar n=10$, \ $N_G=8$, \ $M=1024$, with emission recoil.',
+    'cap_1d3d': r'1D simulations: only the $x$ mode. \ $\bar n=10$, \ $N_G=8$, \ $M=1024$, with emission recoil.\\[2pt]'
+                r'$\eta_k=\eta\,\big(\hat k_L\!\cdot\hat e_k\big)\sqrt{\nu_x/\nu_k}$, \ $\eta=k_L\sqrt{\hbar/2m\nu_x}$.',
     'cap_3dconv': r'$\eta=0.5$, $M=2048$ per $N_G$. Deviation from $N_G=8$ in $\langle n_x\rangle$ and '
                   r'$\mathrm{Var}(n_x)$; right: $|\Delta\langle n_x^3\rangle|$ at $\Gamma t=200$ (log).',
     'cap_4ion': r'Left: $\langle n_{\mathrm{COM}}\rangle$ vs $r=\omega_x/\omega_z$ ($N_G=4$; $\circ$ $N_G=6$) and the COM-only '

@@ -1,5 +1,5 @@
 """Setup panel for the single-ion, three-mode case: sketch (trap axes, laser along (1,1,1), spontaneous emission
-with the linear-z dipole pattern P(n) = 3/(8 pi) sin^2(theta)) next to the parameters and the measured runtime versus N_G.
+with the linear-z dipole pattern P(n) = 3/(8 pi) sin^2(theta)) next to the measured runtime versus N_G.
 Model: fixed laser wavevector, linear-z emission.
 Runtime: data/ada_runtime_20261206/three_mode_runtime.csv. Printed width 388 mm. Run from repo root: python3 scripts/render_single_ion_setup.py
 """
@@ -20,8 +20,8 @@ INK, ION, TRAP, LASER, EMIT, GREY = '#1b2a3a', '#3b7cc4', '#55789f', '#c0392b', 
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 15, 'text.color': INK, 'mathtext.fontset': 'cm'})
 tmp = Path(tempfile.mkdtemp())
 
-fig = plt.figure(figsize=(200 * MM, 98 * MM))
-a = fig.add_axes([0.0, -0.42, 0.95, 1.84], projection='3d')
+fig = plt.figure(figsize=(250 * MM, 98 * MM))
+a = fig.add_axes([0.12, -0.42, 0.76, 1.84], projection='3d')
 a.set_axis_off(); a.view_init(elev=17, azim=-58); a.set_proj_type('ortho')
 L = 1.45
 a.set_xlim(-L, L); a.set_ylim(-L, L); a.set_zlim(-L * 0.72, L * 0.72); a.set_box_aspect((1, 1, 0.72))
@@ -45,8 +45,8 @@ for vec, lab, off in (((1, 0, 0), r'$x:\ \nu_x=2\,\Gamma$', (0.2, 0, -0.14)), ((
 # laser along (1,1,1)
 k = np.ones(3) / np.sqrt(3)
 a.quiver(*(-1.75 * k), *(1.5 * k), color=LASER, lw=3.4, arrow_length_ratio=0.14)
-fig.text(0.01, 0.97, 'laser\n' r'$\hat k_L=(1,1,1)/\sqrt{3}$' '\n' r'$\Delta=\Omega=2\,\Gamma$', color=LASER, fontsize=17,
-         ha='left', va='top', linespacing=1.5)
+fig.text(0.01, 0.5, 'laser\n' r'$\hat k_L=(1,1,1)/\sqrt{3}$' '\n' r'$\Delta=\Omega=2\,\Gamma$', color=LASER, fontsize=17,
+         ha='left', va='center', linespacing=1.5)
 
 # one emitted photon along n, wavy
 n = np.array([np.cos(0.55), np.sin(0.55), 0.18]); n /= np.linalg.norm(n)
@@ -65,13 +65,13 @@ fig.savefig(tmp / 's.pdf', transparent=True); plt.close(fig)
 
 # Methods:
 # 1. Total solver time per N_G is read from the run records: two batches of 512 trajectories each, summed.
-# 2. One ion, three modes, eta = 0.5, emission recoil on, Gamma t = 0 to 200, on one RTX 5000 Ada GPU.
+# 2. One ion, three modes, eta = 0.5, Gamma t = 0 to 200, on one RTX 5000 Ada GPU.
 # 3. Points are the measured totals in hours, joined by straight lines; the y axis starts at zero.
 rt = pd.read_csv(ROOT / 'data/ada_runtime_20261206/three_mode_runtime.csv', comment='#')
 BLUE = '#224e83'
 with plt.rc_context({'font.size': 15, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.edgecolor': INK,
                      'xtick.color': INK, 'ytick.color': INK, 'axes.labelcolor': INK, 'axes.linewidth': 1.1}):
-    fig, ax = plt.subplots(figsize=(112 * MM, 98 * MM), layout='constrained')
+    fig, ax = plt.subplots(figsize=(126 * MM, 98 * MM), layout='constrained')
     ax.plot(rt['NG'], rt['hours_total'], '-o', color=BLUE, lw=2.3, ms=9)
     for x, y in zip(rt['NG'], rt['hours_total']):
         first = x == rt['NG'].iloc[0]
@@ -81,7 +81,7 @@ with plt.rc_context({'font.size': 15, 'axes.spines.top': False, 'axes.spines.rig
     ax.set_xlabel(r'$N_G$', fontsize=17); ax.set_ylabel('GPU time (h)', fontsize=16)
     ax.set_title(r'Runtime to $\Gamma t=200$', fontsize=17, loc='left', color=INK)
     ax.grid(alpha=0.25)
-    ax.text(0.98, 0.04, '1024 trajectories, η = 0.5\nwith recoil, 1 GPU', transform=ax.transAxes, ha='right', va='bottom',
+    ax.text(0.98, 0.04, '1024 trajectories\nη = 0.5, 1 GPU', transform=ax.transAxes, ha='right', va='bottom',
             fontsize=12.5, color='#4a5866', linespacing=1.4)
     fig.savefig(tmp / 'r.pdf', transparent=True); plt.close(fig)
 
@@ -92,13 +92,9 @@ TEX = r"""\documentclass[border=1.5mm]{standalone}
 \definecolor{las}{HTML}{C0392B}\definecolor{emi}{HTML}{6B4FA3}\definecolor{trp}{HTML}{55789F}
 \newcommand{\lb}[2]{{\color{#1}\bfseries #2}}
 \begin{document}\color{ink}\fontsize{22}{29}\selectfont
-\begin{tabular}{@{}m{200mm}@{\hspace{3mm}}m{68mm}@{\hspace{3mm}}m{112mm}@{}}
-\includegraphics[width=200mm]{s.pdf} &
-\fontsize{19}{25}\selectfont
-$\displaystyle\eta_k=\eta\,\big(\hat k_L\!\cdot\hat e_k\big)\sqrt{\nu_x/\nu_k}$\par\vspace{2mm}
-{\color{gry}\fontsize{16}{21}\selectfont $\eta=k_L\sqrt{\hbar/2m\nu_x}$}\par\vspace{8mm}
-{\bfseries 1D simulations:}\par only $x$ mode &
-\includegraphics[width=112mm]{r.pdf}
+\begin{tabular}{@{}m{250mm}@{\hspace{8mm}}m{126mm}@{}}
+\includegraphics[width=250mm]{s.pdf} &
+\includegraphics[width=126mm]{r.pdf}
 \end{tabular}
 \end{document}
 """
