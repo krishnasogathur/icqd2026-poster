@@ -152,7 +152,7 @@ TEX = r"""\documentclass[border=1.5mm]{standalone}
 &+{\color{coul}\sum_{i<j}\frac{e^2}{4\pi\varepsilon_0\,|\mathbf r_i-\mathbf r_j|}}\end{aligned}$}
 &&
 \parbox[t]{82mm}{\centering$\displaystyle H_{\mathrm{ions}}\simeq\sum_{k}\nu_k\,a_k^\dagger a_k$\\[4mm]
-{\color{gry}\fontsize{17}{21}\selectfont each mode $k$ moves every ion:\\ ion $j$ has weight $\eta_{jk}$}}
+{\color{gry}\fontsize{17}{21}\selectfont each mode $k$ moves every ion\\[1mm] $\eta_{jk}$: Lamb--Dicke parameter\\ of ion $j$, mode $k$}}
 &&
 \parbox[t]{170mm}{\centering$\begin{aligned}[t]H_{\mathrm{laser}}&=\sum_j\Big[{\color{las}\frac{\Delta}{2}}\,\sigma_j^z+{\color{las}\frac{\Omega}{2}}\Big(\sigma_j^+\prod_k D_k(i\eta_{jk})+\mathrm{h.c.}\Big)\Big]\\[2mm]
 L_j(\hat n)&=\sqrt{{\color{emi}\Gamma}\,\mathcal P(\hat n)}\;\sigma_j^-\prod_k D_k\big(-i\eta_{jk}(\hat n)\big)\\[2mm]H_{\mathrm{eff}}&=H_{\mathrm{ions}}+H_{\mathrm{laser}}-\frac{i{\color{emi}\Gamma}}{2}\sum_j\sigma_j^+\sigma_j^-\end{aligned}$}
