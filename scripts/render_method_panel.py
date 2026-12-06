@@ -32,8 +32,9 @@ $\bm{\alpha}_{ei}\leftarrow\bm{\alpha}_{gi}+i\bm{\eta}$\par\vspace{1mm}
 \note{$|e\rangle$ seeded at the laser image of $|g\rangle$}
 & \step{\rightarrow} &
 \includegraphics[width=132mm]{manifold.png}\par\vspace{2mm}
-$\begin{gathered}\textstyle\sum_\nu(g_{\mu\nu}+\epsilon\,\delta_{\mu\nu})\,\dot z_\nu=\mathrm{Im}\,\langle\partial_{z_\mu}\psi|H_{\mathrm{eff}}|\psi\rangle\\[1mm]
-g_{\mu\nu}=\mathrm{Re}\,\langle\partial_{z_\mu}\psi|\partial_{z_\nu}\psi\rangle,\quad z=(\mathrm{Re}\,c,\,\mathrm{Im}\,c,\,\bm{x},\,\bm{y})\end{gathered}$
+$\begin{gathered}(g_{\mu\nu}+\epsilon\,\delta_{\mu\nu})\,\dot z^{\nu}=\mathrm{Im}\,\langle\partial_{\mu}\psi|H_{\mathrm{eff}}|\psi\rangle\\[1mm]
+g_{\mu\nu}=\mathrm{Re}\,\langle\partial_{\mu}\psi|\partial_{\nu}\psi\rangle,\quad z=(\mathrm{Re}\,c,\,\mathrm{Im}\,c,\,\bm{x},\,\bm{y})\end{gathered}$\par\vspace{1mm}
+\note{$\partial_\mu=\partial/\partial z^\mu$; \ $\epsilon$: Tikhonov regularization}
 & \step{\rightleftarrows} &
 \note{jump when $\lVert\tilde\psi(t)\rVert^2$ crosses $r\sim U(0,1)$}\par\vspace{1mm}
 \note{$\tilde\psi$: unnormalized no-jump state}\par\vspace{2mm}
@@ -43,7 +44,7 @@ $\Rightarrow\ (c_{si},\bm{\alpha}_{si})\to(c^\prime_{s^\prime i},\,\bm{\alpha}_{
 \note{stays in $\mathcal M$: the jump is exact}
 \end{tabular}
 
-\vspace{7mm}
+\vspace{3mm}
 \begin{tabular}{@{}m{236mm}@{}>{\raggedleft\arraybackslash}m{152mm}@{}}
 \hd{Average over $M$ independent trajectories, in parallel on the GPU} &
 $\displaystyle\langle O\rangle(t)\approx\frac{1}{M}\sum_{m=1}^{M}\frac{\langle\psi_m(t)|O|\psi_m(t)\rangle}{\langle\psi_m(t)|\psi_m(t)\rangle}$
