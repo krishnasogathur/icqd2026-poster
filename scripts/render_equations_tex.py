@@ -54,7 +54,7 @@ def labelled(rows, size, label_w='48mm', skip='6pt'):
 render('eq_case_1mode', r'\fontsize{24}{31}\selectfont '
        r'$\displaystyle H=\nu_x\,a^\dagger a+\frac{\Delta}{2}\,\sigma^z+\frac{\Omega}{2}\big(\sigma^+D(i\eta_x)+\mathrm{h.c.}\big)$, '
        r'\quad $L=\sqrt{\Gamma}\,\sigma^-$\\[5pt]'
-       r'One ion, one mode $k=x$: \ $\nu_x=2\Gamma$, \ $\eta_x=\eta/\sqrt{3}$, \ $\Delta=\Omega=2\Gamma$, \ $\bar n=10$.')
+       r'One ion, one mode $k=x$: \ $\nu_x=2\Gamma$, \ $\eta_x=\eta/\sqrt{3}$, \ $\Delta=\Omega=2\Gamma$, \ $\bar n=10$, \ $M=1024$ trajectories.')
 
 # Four-ion model: general trap + Coulomb Hamiltonian -> transverse normal modes -> laser model.
 # Transverse Hessian (units of l = (e^2/4 pi eps0 m w_z^2)^(1/3)): A_ii = sum_k |u_i-u_k|^-3, A_ij = -|u_i-u_j|^-3,

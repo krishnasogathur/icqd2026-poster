@@ -35,8 +35,8 @@ $\bm{\alpha}_{ei}\leftarrow\bm{\alpha}_{gi}+i\bm{\eta}$\par\vspace{1mm}
 $\begin{gathered}\textstyle\sum_\nu(g_{\mu\nu}+\epsilon\,\delta_{\mu\nu})\,\dot z_\nu=\mathrm{Im}\,\langle\partial_{z_\mu}\psi|H_{\mathrm{eff}}|\psi\rangle\\[1mm]
 g_{\mu\nu}=\mathrm{Re}\,\langle\partial_{z_\mu}\psi|\partial_{z_\nu}\psi\rangle,\quad z=(\mathrm{Re}\,c,\,\mathrm{Im}\,c,\,\bm{x},\,\bm{y})\end{gathered}$
 & \step{\rightleftarrows} &
-\note{each step $\delta t$: jump with probability}\par\vspace{1mm}
-$\delta p=1-\lVert\psi(t+\delta t)\rVert^2/\lVert\psi(t)\rVert^2$\par\vspace{2mm}
+\note{jump when $\lVert\tilde\psi(t)\rVert^2$ crosses $r\sim U(0,1)$}\par\vspace{1mm}
+\note{$\tilde\psi$: unnormalized no-jump state}\par\vspace{2mm}
 $\displaystyle|\psi\rangle\to\frac{L_j|\psi\rangle}{\lVert L_j|\psi\rangle\rVert}$\par\vspace{4mm}
 $D(\beta)|\alpha\rangle=e^{i\,\mathrm{Im}(\beta\bar\alpha)}|\alpha+\beta\rangle$\par\vspace{3mm}
 $\Rightarrow\ (c_{si},\bm{\alpha}_{si})\to(c^\prime_{s^\prime i},\,\bm{\alpha}_{si}+\bm{\beta}_j)$\par\vspace{2mm}
